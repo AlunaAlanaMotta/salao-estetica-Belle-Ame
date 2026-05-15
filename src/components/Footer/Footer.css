@@ -1,0 +1,165 @@
+.footer {
+  background: #35231f;
+  color: var(--ivory);
+  padding: 58px 0 26px;
+}
+
+.footer__content,
+.footer__bottom {
+  width: min(1180px, calc(100% - (var(--page-gutter) * 2)));
+  margin: 0 auto;
+}
+
+.footer__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(220px, 0.42fr);
+  gap: clamp(34px, 6vw, 88px);
+  align-items: start;
+  padding-bottom: 44px;
+  border-bottom: 1px solid rgba(251, 245, 239, 0.14);
+}
+
+.footer__logo {
+  display: inline-block;
+  color: var(--ivory);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 2rem;
+  font-weight: 600;
+  transition:
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.footer__logo:hover {
+  color: #f2cfc5;
+  transform: translateY(-2px);
+}
+
+.footer__brand p {
+  max-width: 380px;
+  margin: 16px 0 0;
+  color: rgba(251, 245, 239, 0.68);
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.68;
+}
+
+.footer__nav {
+  display: grid;
+  gap: 12px;
+}
+
+.footer__nav a,
+.footer__contact a,
+.footer__bottom a {
+  color: rgba(251, 245, 239, 0.76);
+  font-size: 0.94rem;
+  font-weight: 500;
+  position: relative;
+  width: fit-content;
+  transition:
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.footer__nav a::after,
+.footer__contact a::after,
+.footer__bottom a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -5px;
+  left: 0;
+  height: 1px;
+  background: #f2cfc5;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 220ms ease;
+}
+
+.footer__nav a:hover,
+.footer__contact a:hover,
+.footer__bottom a:hover {
+  color: #f2cfc5;
+  transform: translateX(4px);
+}
+
+.footer__nav a:hover::after,
+.footer__contact a:hover::after,
+.footer__bottom a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.footer__contact span {
+  display: block;
+  color: rgba(251, 245, 239, 0.52);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.footer__contact a {
+  display: block;
+  margin-top: 14px;
+  color: var(--ivory);
+}
+
+.footer__contact p {
+  margin: 14px 0 0;
+  color: rgba(251, 245, 239, 0.62);
+  font-size: 0.9rem;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+.footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 24px;
+  color: rgba(251, 245, 239, 0.52);
+  font-size: 0.84rem;
+}
+
+@media (max-width: 780px) {
+  .footer__content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 680px) {
+  .footer {
+    padding-top: 48px;
+  }
+
+  .footer__content,
+  .footer__bottom {
+    width: min(760px, calc(100% - (var(--page-gutter) * 2)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer__logo,
+  .footer__nav a,
+  .footer__contact a,
+  .footer__bottom a,
+  .footer__nav a::after,
+  .footer__contact a::after,
+  .footer__bottom a::after {
+    transition: none;
+  }
+
+  .footer__logo:hover,
+  .footer__nav a:hover,
+  .footer__contact a:hover,
+  .footer__bottom a:hover {
+    transform: none;
+  }
+}
